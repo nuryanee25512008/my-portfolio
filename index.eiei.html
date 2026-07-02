@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Portfolio — Code, Craft & Shipping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ========== THEME VARIABLES ========== */
+    [data-theme="light"] {
+      --bg: #FAF8F5;
+      --bg-secondary: #F0EDE8;
+      --fg: #1A1A1A;
+      --fg-muted: #7A7A7A;
+      --accent: #D95204;
+      --accent-glow: rgba(217, 82, 4, 0.12);
+      --card: #FFFFFF;
+      --border: #E2DED7;
+      --tag-bg: #FFF0E6;
+      --tag-fg: #D95204;
+      --nav-bg: rgba(250, 248, 245, 0.82);
+      --glow-shadow: 0 0 60px var(--accent-glow);
+    }
+    [data-theme="dark"] {
+      --bg: #0D0F14;
+      --bg-secondary: #141720;
+      --fg: #E4E2DE;
+      --fg-muted: #6E7179;
+      --accent: #22D3EE;
+      --accent-glow: rgba(34, 211, 238, 0.1);
+      --card: #181B25;
+      --border: #252836;
+      --tag-bg: rgba(34, 211, 238, 0.08);
+      --tag-fg: #22D3EE;
+      --nav-bg: rgba(13, 15, 20, 0.85);
+      --glow-shadow: 0 0 80px var(--accent-glow);
+    }
+    [data-theme="terminal"] {
+      --bg: #080808;
+      --bg-secondary: #0C0C0C;
+      --fg: #B8F0B8;
+      --fg-muted: #3D7A3D;
+      --accent: #00FF41;
+      --accent-glow: rgba(0, 255, 65, 0.08);
+      --card: #0A0A0A;
+      --border: #1A3A1A;
+      --tag-bg: rgba(0, 255, 65, 0.06);
+      --tag-fg: #00FF41;
+      --nav-bg: rgba(8, 8, 8, 0.9);
+      --glow-shadow: 0 0 100px var(--accent-glow);
+    }
+
+    /* ========== GLOBAL SMOOTH TRANSITION ========== */
+    body.theme-transition,
+    body.theme-transition *,
+    body.theme-transition *::before,
+    body.theme-transition *::after {
+      transition: background-color 0.45s ease, color 0.45s ease,
+                  border-color 0.45s ease, box-shadow 0.45s ease,
+                  opacity 0.45s ease !important;
+    }
+
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { font-family: 'Space Mono', monospace; font-weight: 700; line-height: 1.25; }
+
+    /* ========== PROGRESS BAR ========== */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent);
+      z-index: 10001;
+      box-shadow: 0 0 8px var(--accent), 0 0 20px var(--accent-glow);
+      transition: width 0.05s linear;
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      position: fixed; top: 3px; left: 0; right: 0; z-index: 10000;
+      padding: 0.9rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    }
+    nav.scrolled {
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace; font-weight: 700;
+      font-size: 1.15rem; color: var(--fg);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--fg); font-family: 'Space Mono', monospace; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ========== THEME TOGGLE ========== */
+    #theme-toggle {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--fg);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+    #theme-toggle:hover { border-color: var(--accent); transform: scale(1.08); }
+    #theme-toggle:active { transform: scale(0.95); }
+    #theme-toggle .icon { transition: transform 0.4s ease, opacity 0.2s ease; }
+    #theme-toggle.spin .icon { transform: rotate(360deg); }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -55%);
+      pointer-events: none;
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+    .typewriter-wrapper {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.8rem, 5vw, 3.6rem);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: baseline;
+      position: relative;
+      z-index: 1;
+    }
+    .typewriter-prompt { color: var(--accent); margin-right: 2px; }
+    .typewriter-cursor {
+      color: var(--accent);
+      animation: blink 1s step-end infinite;
+      font-weight: 400;
+      margin-left: 1px;
+    }
+    [data-theme="terminal"] .typewriter-text,
+    [data-theme="terminal"] .typewriter-cursor {
+      text-shadow: 0 0 12px rgba(0, 255, 65, 0.25);
+    }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--fg-muted);
+      max-width: 600px;
+      position: relative; z-index: 1;
+    }
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem;
+      color: var(--fg-muted); font-size: 1.2rem;
+      animation: bounce 2s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    /* ========== FLOATING BACKGROUND SYMBOLS ========== */
+    .float-sym {
+      position: fixed; pointer-events: none; z-index: 0;
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      opacity: 0.035;
+      animation: floatDrift linear infinite;
+    }
+
+    /* ========== SCANLINES (terminal only) ========== */
+    [data-theme="terminal"] .scanlines::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 2px,
+        rgba(0, 255, 65, 0.012) 2px, rgba(0, 255, 65, 0.012) 4px
+      );
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ========== SECTION COMMON ========== */
+    .section-heading {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      margin-bottom: 2.2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-heading::after {
+      content: '';
+      position: absolute; bottom: -6px; left: 0;
+      width: 40px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    section { position: relative; z-index: 1; }
+
+    /* ========== SKILLS SECTION ========== */
+    .skills-section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-card h3 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ========== PROJECT CARDS ========== */
+    .projects-section {
+      max-width: 1100px; margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 1.5rem 1.4rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: transform 0.35s ease, box-shadow 0.35s ease,
+                  border-color 0.35s ease, background-color 0.45s ease, opacity 0.6s ease;
+    }
+    .project-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.1);
+      border-color: var(--accent);
+    }
+    .card-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem; font-weight: 700;
+      padding: 0.2em 0.6em;
+      border-radius: 5px;
+      background: var(--tag-bg);
+      color: var(--tag-fg);
+    }
+    .card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--fg);
+    }
+    .card-excerpt {
+      font-size: 0.88rem;
+      color: var(--fg-muted);
+      margin-bottom: 1.5rem;
+    }
+    .project-links { display: flex; gap: 1rem; font-family: 'Space Mono', monospace; font-size: 0.8rem; }
+    .project-links a { display: flex; align-items: center; gap: 0.3rem; }
+
+    /* ========== TIMELINE EXPERIENCE ========== */
+    .experience-section { max-width: 800px; margin: 0 auto; padding: 4rem 2rem; }
+    .timeline {
+      position: relative;
+      border-left: 2px solid var(--border);
+      padding-left: 2rem;
+      margin-left: 0.5rem;
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: calc(-2rem - 7px); top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+    .time-period { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--accent); }
+    .job-title { font-size: 1.2rem; font-weight: 700; margin: 0.2rem 0 0.5rem; }
+    .job-desc { color: var(--fg-muted); font-size: 0.95rem; }
+
+    /* ========== CONTACT SECTION ========== */
+    .contact-section {
+      max-width: 600px; margin: 0 auto;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .contact-section p { color: var(--fg-muted); margin-bottom: 1.8rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 0.8rem; max-width: 440px; margin: 0 auto; }
+    .contact-form input, .contact-form textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; padding: 0.7rem 1rem;
+      border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--card); color: var(--fg); outline: none;
+    }
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form button {
+      font-family: 'Space Mono', monospace; font-weight: 700;
+      padding: 0.7rem 1.3rem; border-radius: 10px; border: none;
+      background: var(--accent); color: var(--bg); cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+    }
+    .contact-form button:hover { box-shadow: 0 4px 20px var(--accent-glow); transform: translateY(-1px); }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem; text-align: center; color: var(--fg-muted); font-size: 0.82rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--fg-muted); font-size: 1.2rem; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ========== TOAST ========== */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--fg); color: var(--bg);
+      padding: 0.7rem 1.4rem; border-radius: 10px;
+      font-family: 'Space Mono', monospace; font-size: 0.82rem;
+      opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 10002; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: translate(-50%, -55%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -55%) scale(1.12); }
+    }
+    @keyframes floatDrift {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(3deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      nav { padding: 0.75rem 1.2rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.2rem 2rem; min-height: 85vh; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="scanlines">
+
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar" role="progressbar" aria-label="Reading progress"></div>
+
+  <!-- Floating Background Symbols -->
+  <div class="float-sym" style="top:12%;left:8%;font-size:2.8rem;animation-duration:22s;">{</div>
+  <div class="float-sym" style="top:28%;right:10%;font-size:2rem;animation-duration:26s;">}</div>
+  <div class="float-sym" style="top:55%;left:5%;font-size:1.8rem;animation-duration:20s;">=&gt;</div>
+  <div class="float-sym" style="top:72%;right:6%;font-size:2.4rem;animation-duration:28s;">//</div>
+
+  <!-- Navigation -->
+  <nav id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-logo">dev<span>.</span>portfolio</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle theme" title="Switch theme">
+        <span class="icon"><i class="fa-solid fa-sun"></i></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Hero greeting">
+      <div class="hero-glow"></div>
+      <div class="typewriter-wrapper">
+        <span class="typewriter-prompt" aria-hidden="true">&gt; </span>
+        <span id="typewriter-text" class="typewriter-text"></span>
+        <span class="typewriter-cursor" aria-hidden="true">|</span>
+      </div>
+      <p class="hero-sub">นี่คือประวัติส่วนตัวของฉัน คุณสามารถรู้จักฉันผ่าน portfolio ของฉัน หรือสามารถติดต่อสอบถามเพิ่มเติมได้</p>
+      <div class="scroll-indicator" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills" aria-label="My Tech Stack">
+      <h2 class="section-heading">ทักษะ</h2>
+      <div class="skills-grid" id="skills-grid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects" aria-label="Featured projects">
+      <h2 class="section-heading">ประสบการณ์</h2>
+      <div class="cards-grid" id="cards-grid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section" id="experience" aria-label="Work Experience">
+      <h2 class="section-heading">การศึกษา</h2>
+      <div class="timeline" id="experience-timeline">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" aria-label="Contact form">
+      <h2 class="section-heading">ติดต่อสอบถามเพิ่มเติม</h2>
+      <p>สำหรับใครที่มีข้อสงสััยสามารถอินบล็อกได้ที่นี่!!</p>
+      <form class="contact-form" id="contact-form">
+        <input type="text" placeholder="ชื่อของคุณ" required aria-label="Your Name">
+        <input type="email" placeholder="อีเมลของคุณ" required aria-label="Email address">
+        <textarea placeholder="ข้อความที่คุณอยากจะกรอก....." required aria-label="Your Message"></textarea>
+        <button type="submit">ส่ง</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <p>© 2026 Crafted with Passion. Powered by Vanilla HTML, CSS &amp; JS.</p>
+  </footer>
+
+  <div class="toast" id="toast">Message sent successfully!</div>
+
+  <script>
+    /* ============================================================
+        DATA CONFIGURATION (แก้ไขข้อมูลส่วนตัวของคุณตรงนี้ได้เลย)
+    ============================================================ */
+    const typewriterPhrases = ["สวัสดี!", "ดิฉัน นางสาวนูรญานี หะยีเจะนิ"];
+
+    const skillsData = [
+      { category: "สามารถทำงานเป็นทีมได้", list: ["ไม่เรื่องมาก","ช่วยเหลือคนอื่นได้","ไม่เห็นแก่ตัว"] },
+      { category: "สามารถพูดได้มากกว่า3ภาษา", list: ["ภาษาไทย", "ภาษามาเลย์", "ภาษามลายูท้องถิ่น", "ภาษาอังกฤษ",] },
+      { category: "เข้าสังคมง่าย ไม่โลกส่วนตัวสูง", list: ["ไม่หมกหมุ่นกับตัวเองจนเกินไป", "พูดเก่ง", "เฟรนลี่"] }
+    ];
+
+    const projects = [
+      {
+        title: "Türkiye Diyanet Vakfı, Pattanili Müslümanlara gıda paketi dağıttı",
+        excerpt: "โดนสัมภาษณ์ในข่าวของประเทศตุรกีในปี 2026",
+        tags: ["2026", "ข่าว", "ภาษาต่างประเทศ"],
+        github: "https://github.com", youtube: "https://youtu.be/QbRqzc-F4xs?si=2rsdHDR_fMOdvrCS"
+      },
+      {
+        title: "การประกวดเล่านิทานภาษามลายู | โรงเรียนตาร์เบียตุลวาตัน มูลนิธิ",
+        excerpt: "ประกวดการเล่านิทานภาษามลายูได้รองชนะเลิศอันดับที่สามในปี 2018",
+        tags: ["2018", "การประกวด", "ภาษามลายู"],
+        github: "https://github.com", youtube: "https://youtu.be/tEWky2XY8bI?si=F1BaXydg41jJJzs6"
+      },
+      {
+        title: "นักแสดงในช่องทางของโรงเรียน",
+        excerpt: "เป็นนักเเสดงหลักในคลิปในปี 2025",
+        tags: ["2025", "นักแสดง", "โรงเรียนมัธยม"],
+        github: "https://github.com", youtube: "https://www.instagram.com/reel/DRULbaNCRR-/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+      }
+    ];
+
+    const experiences = [
+      { period: "2026 - present", role: "วิทยาลัยเทคนิคยะลา", desc: "ประกาศนียบัตรชั้นสูง" },
+      { period: "2019 - 2026", role: "โรงเรียนบูรณาการศึกษาวิทยา", desc: "มัธยมศึกษาตอนต้น-มัธยมศึกษาตอนปลาย" },
+      { period: "2011 - 2019", role: "โรงเรียนตาร์เบียตุลวาตันมูลนิธิ", desc: "อนุบาล1-ประถมศึกษาปีที่6" }
+    ];
+
+    /* ============================================================
+        LOGIC & RENDER ENGINE
+    ============================================================ */
+    // DOM Elements
+    const themeToggle = document.getElementById('theme-toggle');
+    const typewriterText = document.getElementById('typewriter-text');
+    const cardsGrid = document.getElementById('cards-grid');
+    const skillsGrid = document.getElementById('skills-grid');
+    const timeline = document.getElementById('experience-timeline');
+    const mainNav = document.getElementById('main-nav');
+    const progressBar = document.getElementById('progress-bar');
+    const contactForm = document.getElementById('contact-form');
+    const toast = document.getElementById('toast');
+
+    // 1. Theme Switcher
+    const themes = ["light", "dark", "terminal"];
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.add('theme-transition');
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      let nextTheme = themes[(themes.indexOf(currentTheme) + 1) % themes.length];
+      
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      themeToggle.classList.add('spin');
+      
+      const icon = themeToggle.querySelector('i');
+      if (nextTheme === 'light') icon.className = 'fa-solid fa-sun';
+      else if (nextTheme === 'dark') icon.className = 'fa-solid fa-moon';
+      else icon.className = 'fa-solid fa-terminal';
+
+      setTimeout(() => themeToggle.classList.remove('spin'), 400);
+      setTimeout(() => document.body.classList.remove('theme-transition'), 450);
+    });
+
+    // 2. Dynamic Component Injection
+    skillsGrid.innerHTML = skillsData.map(s => `
+      <div class="skill-card">
+        <h3>${s.category}</h3>
+        <div class="skill-list">${s.list.map(item => `<span class="tag">${item}</span>`).join('')}</div>
+      </div>
+    `).join('');
+
+    cardsGrid.innerHTML = projects.map(p => `
+      <div class="project-card">
+        <div>
+          <div class="card-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <h3 class="card-title">${p.title}</h3>
+          <p class="card-excerpt">${p.excerpt}</p>
+        </div>
+        <div class="project-links">
+          
+          <a href="${p.youtube}" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Source</a>
+        </div>
+      </div>
+    `).join('');
+
+    timeline.innerHTML = experiences.map(e => `
+      <div class="timeline-item">
+        <div class="time-period">${e.period}</div>
+        <div class="job-title">${e.role}</div>
+        <div class="job-desc">${e.desc}</div>
+      </div>
+    `).join('');
+
+    // 3. Typewriter Effect
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
+    function type() {
+      const currentPhrase = typewriterPhrases[phraseIdx];
+      if (isDeleting) {
+        typewriterText.textContent = currentPhrase.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typewriterText.textContent = currentPhrase.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let typeSpeed = isDeleting ? 40 : 90;
+      if (!isDeleting && charIdx === currentPhrase.length) {
+        typeSpeed = 2000; isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false; phraseIdx = (phraseIdx + 1) % typewriterPhrases.length;
+        typeSpeed = 400;
+      }
+      setTimeout(type, typeSpeed);
+    }
+    document.addEventListener("DOMContentLoaded", type);
+
+    // 4. Scroll Effects & Progress Bar
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) mainNav.classList.add('scrolled');
+      else mainNav.classList.remove('scrolled');
+
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = (winScroll / height) * 100 + "%";
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (card.getBoundingClientRect().top < window.innerHeight * 0.88) card.classList.add('visible');
+      });
+    });
+
+    // Initialize Card Reveal on Load
+    setTimeout(() => {
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (card.getBoundingClientRect().top < window.innerHeight) card.classList.add('visible');
+      });
+    }, 100);
+
+    // 5. Contact Form Simulation
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      contactForm.reset();
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    });
+  </script>
+</body>
+</html>
